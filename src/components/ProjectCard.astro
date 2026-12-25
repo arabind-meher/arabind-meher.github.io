@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import Drawing from './Drawing.astro';
 import Steps from './Steps.astro';
 
@@ -8,15 +8,31 @@ interface Props {
   project: CollectionEntry<'projects'>;
   /** The wide card, with its picture beside the text. */
   lead?: boolean;
+  /** The wide card with everything about the project, for the projects page. */
+  full?: boolean;
 }
 
-const { project, lead = false } = Astro.props;
+const statusLabels = { 'in-progress': 'In progress', finished: 'Finished', paused: 'Paused' };
+
+const { project, full = false, lead = full } = Astro.props;
 const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps } = project.data;
+const { Content } = await render(project);
 ---
 
-<article class:list={['card', { lead }]}>
+<article class:list={['card', { lead }]} id={full ? project.id : undefined}>
   <div class="text">
-    <h3><a href={`/projects/#${project.id}`}>{title}</a></h3>
+    {
+      full ? (
+        <div>
+          <h2>{title}</h2>
+          <p class="status">{statusLabels[project.data.status]}</p>
+        </div>
+      ) : (
+        <h3>
+          <a href={`/projects/#${project.id}`}>{title}</a>
+        </h3>
+      )
+    }
     {tagline && <p class="tagline">{tagline}</p>}
     <p>{summary}</p>
     {result && <p class="result">{result}</p>}
@@ -50,6 +66,16 @@ const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps
       )
     )
   }
+  {
+    full && project.body?.trim() && (
+      <details>
+        <summary aria-label={`More details: ${title}`}>More details</summary>
+        <div class="body">
+          <Content />
+        </div>
+      </details>
+    )
+  }
 </article>
 
 <style>
@@ -58,6 +84,7 @@ const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps
     flex: 1 1 420px;
     flex-direction: column;
     overflow: hidden;
+    scroll-margin-top: 24px;
   }
 
   .text {
@@ -101,6 +128,11 @@ const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps
 
   h3 a:not(:hover) {
     text-decoration: none;
+  }
+
+  .status {
+    margin-top: 4px;
+    font-size: 15px;
   }
 
   .tagline {
@@ -157,13 +189,46 @@ const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps
   }
 
   .lead .picture {
+    align-self: flex-start;
     height: auto;
-    min-height: 260px;
+    aspect-ratio: 2 / 1;
     border-radius: 12px;
     overflow: hidden;
   }
 
+  .lead h2,
   .lead h3 {
     font-size: 30px;
+  }
+
+  details {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  summary {
+    width: fit-content;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .body {
+    max-width: 42em;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .body > :global(*) {
+    margin: 0;
+  }
+
+  .body > :global(* + *) {
+    margin-top: 14px;
+  }
+
+  .body > :global(:is(h2, h3)) {
+    font-size: 20px;
   }
 </style>
