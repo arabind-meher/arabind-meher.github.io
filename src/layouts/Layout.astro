@@ -1,0 +1,36 @@
+---
+import { getEntry } from 'astro:content';
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Menu from '../components/Menu.astro';
+import '../styles/themes.css';
+import '../styles/global.css';
+
+const entry = await getEntry('site', 'site');
+if (!entry) throw new Error('src/data/site.yaml must have a top-level "site:" key');
+const site = entry.data;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <div class="page">
+      <Menu site={site} />
+      <main><slot /></main>
+      <Footer site={site} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+</style>

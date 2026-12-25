@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+}
+
+const { site } = Astro.props;
+---
+
+{
+  (site.email || site.links.length > 0) && (
+    <footer id="contact">
+      <h2>Let's talk</h2>
+      <div class="links">
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        {site.links.map((link) => (
+          <a href={link.url}>{link.label}</a>
+        ))}
+      </div>
+    </footer>
+  )
+}
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 48px;
+    margin-top: 96px;
+    padding: 44px 0 52px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  h2 {
+    flex: 999 1 360px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+  }
+
+  .links a {
+    padding: 10px 0;
+  }
+</style>

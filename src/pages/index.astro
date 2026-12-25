@@ -1,16 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
-
-const site = await getEntry('site', 'site');
-if (!site) throw new Error('src/data/site.yaml must have a top-level "site:" key');
+import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.data.name}</title>
-  </head>
-  <body></body>
-</html>
+<Layout />

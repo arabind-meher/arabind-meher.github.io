@@ -1,0 +1,38 @@
+/* Slate navy: the main theme. */
+:root {
+  color-scheme: dark;
+  --bg: #1d2633;
+  --card: #283446;
+  --card-border: #3a4b65;
+  --raised: #334258;
+  --raised-border: #425572;
+  --highlight: #2b3548;
+  --slot: #394a63;
+  --art: #303f54;
+  --line: #4b6182;
+  --button-border: #495f80;
+  --heading: #f3f4f6;
+  --text-strong: #d8dce3;
+  --text-soft: #cbd1da;
+  --text: #a8b2c1;
+  --accent: #f2b866;
+}
+
+/* Dusty teal: the alternate theme. */
+[data-theme='teal'] {
+  --bg: #192d31;
+  --card: #233e44;
+  --card-border: #335a63;
+  --raised: #2c4f56;
+  --raised-border: #3b6872;
+  --highlight: #28454c;
+  --slot: #325961;
+  --art: #2a4b52;
+  --line: #447984;
+  --button-border: #437682;
+  --heading: #f2f6f7;
+  --text-strong: #d7e2e4;
+  --text-soft: #cad8db;
+  --text: #a6bec3;
+  --accent: #ffbe9d;
+}

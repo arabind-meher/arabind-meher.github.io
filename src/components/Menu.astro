@@ -1,0 +1,90 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+}
+
+const { site } = Astro.props;
+const about = await getCollection('about');
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+// A section with nothing in it has no menu link.
+const links = [
+  { label: 'About', href: '/about/', show: about.length > 0 },
+  { label: 'Projects', href: '/projects/', show: projects.length > 0 },
+  { label: 'Writing', href: '/writing/', show: posts.length > 0 },
+  { label: 'Contact', href: '#contact', show: Boolean(site.email) || site.links.length > 0 },
+].filter((link) => link.show);
+---
+
+<nav class="menu" aria-label="Main">
+  <a class="name" href="/">{site.name}</a>
+  <div class="links">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </div>
+  {site.resume && <a class="resume" href={site.resume}>Resume</a>}
+</nav>
+
+<style>
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+    padding: 8px 10px 8px 22px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .name {
+    margin-right: auto;
+    padding: 8px 0;
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+
+  .links a {
+    padding: 10px 14px;
+    color: var(--text-soft);
+  }
+
+  .resume {
+    padding: 10px 18px;
+    background: var(--slot);
+    border-radius: 10px;
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  /* Name and Resume on the first row, the links on the second. */
+  @media (max-width: 600px) {
+    .links {
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    .links a {
+      padding: 10px 8px;
+      font-size: 15px;
+    }
+
+    .resume {
+      padding: 10px 16px;
+      font-size: 15px;
+    }
+  }
+</style>
