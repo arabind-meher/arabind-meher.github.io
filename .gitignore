@@ -1,0 +1,14 @@
+# Private planning files: this repo is public
+docs/
+CLAUDE.md
+.claude/
+
+# Build output and packages
+node_modules/
+dist/
+.astro/
+
+# Secrets and system files
+.env
+.env.*
+.DS_Store
