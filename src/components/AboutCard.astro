@@ -1,0 +1,33 @@
+---
+interface Props {
+  summary: string;
+}
+
+const { summary } = Astro.props;
+---
+
+<section class="card">
+  <h2>About me</h2>
+  <p>{summary}</p>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px 56px;
+    margin-top: 80px;
+    padding: 32px 36px;
+  }
+
+  h2 {
+    flex: 1 1 180px;
+  }
+
+  p {
+    flex: 999 1 560px;
+    color: var(--text-strong);
+    font-size: 19px;
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import ItemPage from '../components/ItemPage.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects, getSite } from '../entries';
+import Layout from '../layouts/Layout.astro';
+
+const { name } = await getSite();
+const projects = await getProjects();
+const titles = new Intl.ListFormat('en-US').format(projects.map(({ data }) => data.title));
+---
+
+<Layout title="Projects" description={titles && `Projects by ${name}: ${titles}.`}>
+  <ItemPage title="Projects" items={projects.map(({ id, data }) => ({ id, title: data.title }))}>
+    {projects.map((project) => <ProjectCard project={project} full />)}
+  </ItemPage>
+</Layout>

@@ -1,0 +1,83 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Menu from '../components/Menu.astro';
+import { getSite } from '../entries';
+import '../styles/themes.css';
+import '../styles/global.css';
+
+interface Props {
+  /** The page's own name. The home page has none. */
+  title?: string;
+  /** Falls back to the description of the whole site. */
+  description?: string;
+}
+
+const site = await getSite();
+const title = Astro.props.title ? `${Astro.props.title} | ${site.name}` : site.name;
+const description = Astro.props.description ?? site.description;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {
+      site.shareImage && (
+        <>
+          <meta property="og:image" content={new URL(site.shareImage.src.src, Astro.site)} />
+          <meta property="og:image:alt" content={site.shareImage.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="page">
+      <Menu site={site} />
+      <main id="content" tabindex="-1"><slot /></main>
+      <Footer site={site} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* Only visible while it has keyboard focus. */
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+
+  .skip {
+    position: absolute;
+    top: 8px;
+    left: 5%;
+    z-index: 1;
+    padding: 10px 18px;
+    background: var(--accent);
+    border-radius: 10px;
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

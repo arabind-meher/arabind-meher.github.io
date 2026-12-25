@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  name: NonNullable<CollectionEntry<'projects'>['data']['drawing']>;
+}
+
+const { name } = Astro.props;
+---
+
+{
+  name === 'books' && (
+    <svg role="img" aria-label="A row of books with one pulled out" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
+      <rect x="70" y="76" width="34" height="120" class="shape" />
+      <rect x="108" y="54" width="46" height="142" class="line" />
+      <rect x="158" y="88" width="30" height="108" class="detail" />
+      <rect x="192" y="64" width="40" height="132" class="shape" />
+      <rect x="306" y="70" width="36" height="126" class="line" />
+      <rect x="346" y="50" width="50" height="146" class="shape" />
+      <rect x="400" y="84" width="28" height="112" class="detail" />
+      <rect x="432" y="62" width="34" height="134" class="line" />
+      <g transform="rotate(-7 268 120)">
+        <rect x="240" y="36" width="54" height="146" class="accent" />
+        <path d="M250 56H284M250 68H274" class="title" stroke-width="5" />
+      </g>
+      <path d="M50 198H480" class="shelf" stroke-width="4" />
+    </svg>
+  )
+}
+{
+  name === 'photos' && (
+    <svg role="img" aria-label="Three group photos with the same person outlined in each" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
+      <rect x="60" y="44" width="124" height="132" rx="6" class="frame" />
+      <circle cx="98" cy="102" r="15" class="accent" />
+      <path d="M75 176a23 46 0 0 1 46 0z" class="accent" />
+      <rect x="75" y="79" width="46" height="46" rx="4" class="outline" stroke-width="3" />
+      <circle cx="146" cy="102" r="15" class="person" />
+      <path d="M123 176a23 46 0 0 1 46 0z" class="person" />
+      <rect x="198" y="44" width="124" height="132" rx="6" class="frame" />
+      <circle cx="260" cy="102" r="15" class="accent" />
+      <path d="M237 176a23 46 0 0 1 46 0z" class="accent" />
+      <rect x="237" y="79" width="46" height="46" rx="4" class="outline" stroke-width="3" />
+      <rect x="336" y="44" width="124" height="132" rx="6" class="frame" />
+      <circle cx="370" cy="102" r="15" class="person" />
+      <path d="M347 176a23 46 0 0 1 46 0z" class="person" />
+      <circle cx="420" cy="102" r="15" class="accent" />
+      <path d="M397 176a23 46 0 0 1 46 0z" class="accent" />
+      <rect x="397" y="79" width="46" height="46" rx="4" class="outline" stroke-width="3" />
+    </svg>
+  )
+}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--art);
+  }
+
+  .shape {
+    fill: var(--art-shape);
+  }
+
+  .line {
+    fill: var(--line);
+  }
+
+  .detail {
+    fill: var(--art-detail);
+  }
+
+  .frame {
+    fill: var(--art-frame);
+  }
+
+  .person {
+    fill: var(--art-person);
+  }
+
+  .accent {
+    fill: var(--accent);
+  }
+
+  .outline {
+    fill: none;
+    stroke: var(--heading);
+  }
+
+  .title {
+    stroke: var(--bg);
+  }
+
+  .shelf {
+    stroke: var(--art-detail);
+  }
+</style>

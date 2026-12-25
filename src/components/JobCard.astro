@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+
+interface Props {
+  job: CollectionEntry<'experience'>['data'][number];
+}
+
+const { role, company, start, end, highlights, tags } = Astro.props.job;
+
+const monthName = (yearMonth: string) =>
+  new Date(`${yearMonth}-01`).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<article class="card">
+  <div>
+    <h3>{role}</h3>
+    <p class="company">{company}</p>
+    <p class="dates">{monthName(start)} – {end ? monthName(end) : 'Present'}</p>
+  </div>
+  {
+    highlights.length > 0 && (
+      <ul>
+        {highlights.map((highlight) => (
+          <li>{highlight}</li>
+        ))}
+      </ul>
+    )
+  }
+  {tags.length > 0 && <Tags tags={tags} />}
+</article>
+
+<style>
+  article {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px 28px 28px;
+  }
+
+  h3 {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .company {
+    margin-top: 4px;
+    color: var(--text-strong);
+  }
+
+  .dates {
+    font-size: 15px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import ItemPage from '../components/ItemPage.astro';
+import PostArticle from '../components/PostArticle.astro';
+import { getPosts, getSite } from '../entries';
+import Layout from '../layouts/Layout.astro';
+
+const { name } = await getSite();
+const posts = await getPosts();
+---
+
+<Layout title="Writing" description={`Posts by ${name} on Medium, each with a short summary.`}>
+  <ItemPage title="Writing" items={posts.map(({ id, data }) => ({ id, title: data.title }))}>
+    {posts.map((post) => <PostArticle post={post} />)}
+  </ItemPage>
+</Layout>

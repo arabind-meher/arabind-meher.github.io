@@ -1,0 +1,82 @@
+skills:
+  - group: Languages
+    items:
+      - name: Python
+        projects: [ragferee, book-friend, anime-recommendation-system, eigen-solver-pipeline]
+      - name: SQL
+      - name: C++
+        projects: [inframe]
+      - name: Shell Script
+      - name: YAML
+  - group: Machine learning
+    items:
+      - name: PyTorch
+      - name: scikit-learn
+      - name: XGBoost
+      - name: YOLOX
+      - name: CNNs and ResNet
+      - name: OpenCV
+        projects: [inframe]
+      - name: PySpark
+        projects: [anime-recommendation-system]
+      - name: Recommender systems
+        projects: [anime-recommendation-system]
+  - group: NLP and LLMs
+    items:
+      - name: Hugging Face Transformers
+      - name: Retrieval-augmented generation
+        projects: [ragferee]
+      - name: OpenAI API
+        projects: [ragferee, eigen-solver-pipeline]
+  - group: Statistics
+    items:
+      - name: PyMC
+      - name: ArviZ
+      - name: statsmodels
+      - name: NumPy
+        projects: [eigen-solver-pipeline]
+      - name: SymPy
+        projects: [eigen-solver-pipeline]
+      - name: Pandas
+        projects: [anime-recommendation-system]
+  - group: Databases
+    items:
+      - name: PostgreSQL
+        projects: [ragferee, book-friend]
+      - name: pgvector
+        projects: [ragferee]
+      - name: MongoDB
+      - name: MySQL
+      - name: SQLite
+  - group: Backend
+    items:
+      - name: FastAPI
+        projects: [ragferee]
+      - name: Flask
+      - name: REST APIs
+        projects: [ragferee]
+      - name: Pydantic
+        projects: [ragferee, book-friend]
+      - name: SQLAlchemy
+        projects: [book-friend]
+  - group: Tools
+    items:
+      - name: Git
+      - name: Docker
+        projects: [ragferee, book-friend]
+      - name: CI/CD
+      - name: GitHub Actions
+        projects: [ragferee, book-friend]
+      - name: Linux
+      - name: CMake
+        projects: [inframe]
+      - name: MLflow
+      - name: pytest
+        projects: [ragferee, book-friend]
+  - group: Visualization
+    items:
+      - name: Streamlit
+        projects: [ragferee]
+      - name: Matplotlib
+      - name: Seaborn
+      - name: Plotly
