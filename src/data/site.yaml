@@ -18,7 +18,7 @@ site:
     - label: Medium
       url: https://arabind-meher.medium.com/
   email: arabindmeher.99@gmail.com
-  resume: /resume.pdf
+  resume: /cv-arabind-meher.pdf
   shareImage:
     src: ./share.png
     alt: "Arabind Meher: projects, writing and background"

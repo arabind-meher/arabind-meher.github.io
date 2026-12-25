@@ -1,1 +1,30 @@
-experience: []
+# Newest first: the page keeps this order.
+experience:
+  - role: Computer Vision Engineer Co-op
+    company: Kulicke and Soffa
+    start: 2025-09
+    end: 2026-03
+    highlights:
+      - Fine-tuned a pre-trained YOLOX object detection model in PyTorch, reaching 72% AP50-95 and 76% AR100.
+      - Developed features in C++ for an optics testing tool that works with cameras, motors and imaging hardware.
+      - Built preprocessing and training pipelines in Python, so experiments were reproducible and evaluated the same way.
+      - Analyzed image quality, including focus distortion, signal-to-noise ratio and MTF, to validate the optical system.
+    tags: [Python, C++, PyTorch, YOLOX]
+  - role: Associate Specialist Engineer
+    company: Morgan Stanley
+    start: 2023-09
+    end: 2024-07
+    highlights:
+      - Optimized large SQL pipelines and enforced data quality standards for investment banking reports.
+      - Built and automated data workflows in Python and Shell, reducing manual effort by 30%.
+      - Supported investment banking systems in production, from live incidents to root cause analysis.
+    tags: [Python, SQL, Shell]
+  - role: Assistant System Engineer
+    company: Tata Consultancy Services
+    start: 2021-08
+    end: 2023-03
+    highlights:
+      - Monitored and validated ETL operations across database jobs and data loads.
+      - Automated routine monitoring with Python and Shell, reducing manual checks and catching issues early.
+      - Provided 24/7 production support for core banking systems.
+    tags: [Python, Shell]
