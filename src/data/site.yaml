@@ -1,0 +1,18 @@
+site:
+  name: Arabind Meher
+  description: "Personal website of Arabind Meher: data and software projects, writing and background."
+  greeting: Hi, I'm Arabind
+  headline: I like questions that take some data and some code to answer.
+  facts:
+    - title: Data science, MS
+      detail: Drexel University
+    - title: Computer science, BTech
+      detail: SRM IST
+    - title: Open to data roles
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/arabind-meher/
+    - label: GitHub
+      url: https://github.com/arabind-meher
+    - label: Medium
+      url: https://arabind-meher.medium.com/

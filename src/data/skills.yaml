@@ -1,0 +1,43 @@
+skills:
+  - group: Languages
+    items:
+      - name: Python
+        projects: [ragferee, book-friend]
+      - name: SQL
+      - name: C++
+        projects: [inframe]
+  - group: Machine learning
+    items:
+      - name: PyTorch
+      - name: scikit-learn
+      - name: OpenCV
+        projects: [inframe]
+      - name: CNNs and ResNet
+  - group: Data
+    items:
+      - name: NumPy
+      - name: Matplotlib
+      - name: Seaborn
+  - group: Databases
+    items:
+      - name: PostgreSQL
+        projects: [ragferee, book-friend]
+      - name: MySQL
+      - name: MongoDB
+      - name: SQLite
+  - group: Web
+    items:
+      - name: FastAPI
+        projects: [ragferee, book-friend]
+      - name: Flask
+        projects: [book-friend]
+      - name: Streamlit
+      - name: SQLAlchemy
+  - group: Tools
+    items:
+      - name: Docker
+        projects: [ragferee]
+      - name: pytest
+      - name: GitHub Actions
+      - name: CMake
+        projects: [inframe]
