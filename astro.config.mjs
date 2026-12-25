@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://arabind-meher.github.io',
   // Downloaded at build time and served from this site, not from a font service.
   fonts: [
     {

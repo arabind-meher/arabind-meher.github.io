@@ -17,7 +17,7 @@ const education = (await getEntry('education', 'education'))?.data ?? [];
 const skills = (await getEntry('skills', 'skills'))?.data ?? [];
 ---
 
-<Layout>
+<Layout title="About" description={about?.data.summary}>
   <h1>About me</h1>
   {about && <p class="summary">{about.data.summary}</p>}
   {

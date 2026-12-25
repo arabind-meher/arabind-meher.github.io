@@ -16,3 +16,6 @@ site:
       url: https://github.com/arabind-meher
     - label: Medium
       url: https://arabind-meher.medium.com/
+  shareImage:
+    src: ./share.png
+    alt: "Arabind Meher: projects, writing and background"

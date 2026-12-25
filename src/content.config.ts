@@ -29,6 +29,8 @@ const site = defineCollection({
       email: z.email().optional(),
       photo: picture(image).optional(),
       resume: text.optional(),
+      // Shown when a link to the site is shared: PNG or JPEG, 1200 by 630 pixels.
+      shareImage: picture(image).optional(),
     }),
 });
 
