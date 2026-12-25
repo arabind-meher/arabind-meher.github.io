@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Facts from './Facts.astro';
 
 interface Props {
   site: CollectionEntry<'site'>['data'];
@@ -11,7 +12,7 @@ interface Props {
 const { site, showProjects, showAbout } = Astro.props;
 ---
 
-<header>
+<header class:list={{ 'no-photo': !site.photo }}>
   <div class="text">
     <p class="greeting">{site.greeting}</p>
     <h1>{site.headline}</h1>
@@ -21,7 +22,17 @@ const { site, showProjects, showAbout } = Astro.props;
       {showAbout && <a href="/about/">More about me</a>}
     </div>
   </div>
-  {site.photo && <Image class="photo" src={site.photo.src} alt={site.photo.alt} width={680} priority />}
+  {
+    site.photo ? (
+      <Image class="photo" src={site.photo.src} alt={site.photo.alt} width={680} priority />
+    ) : (
+      site.facts.length > 0 && (
+        <div class="aside">
+          <Facts facts={site.facts} />
+        </div>
+      )
+    )
+  }
 </header>
 
 <style>
@@ -72,6 +83,15 @@ const { site, showProjects, showAbout } = Astro.props;
     border-color: var(--accent);
     background: var(--accent);
     color: var(--bg);
+  }
+
+  .no-photo {
+    padding-bottom: 0;
+  }
+
+  /* Without a photo, the facts take its place, one below the other. */
+  .aside {
+    flex: 1 1 340px;
   }
 
   .photo {

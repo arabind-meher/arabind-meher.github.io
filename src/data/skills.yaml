@@ -22,22 +22,26 @@ skills:
     items:
       - name: PostgreSQL
         projects: [ragferee, book-friend]
+      - name: pgvector
+        projects: [ragferee]
       - name: MySQL
       - name: MongoDB
       - name: SQLite
   - group: Web
     items:
       - name: FastAPI
-        projects: [ragferee, book-friend]
+        projects: [ragferee]
       - name: Flask
-        projects: [book-friend]
       - name: Streamlit
+        projects: [ragferee]
       - name: SQLAlchemy
+        projects: [book-friend]
   - group: Tools
     items:
       - name: Docker
         projects: [ragferee]
       - name: pytest
       - name: GitHub Actions
+        projects: [ragferee]
       - name: CMake
         projects: [inframe]

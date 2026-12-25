@@ -1,9 +1,13 @@
 import { getCollection, getEntry } from 'astro:content';
 
+// Only the file names are used, to see which PDFs exist.
+const publicPdfs = import.meta.glob('/public/*.pdf');
+
 export async function getSite() {
   const entry = await getEntry('site', 'site');
   if (!entry) throw new Error('src/data/site.yaml must have a top-level "site:" key');
-  return entry.data;
+  const { resume, ...site } = entry.data;
+  return { ...site, resume: resume && `/public${resume}` in publicPdfs ? resume : undefined };
 }
 
 /** Projects that are not drafts, by `order`. */

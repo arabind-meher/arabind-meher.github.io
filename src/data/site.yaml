@@ -9,6 +9,7 @@ site:
     - title: Computer science, BTech
       detail: SRM IST
     - title: Open to data roles
+      detail: Data science, machine learning and computer vision
   links:
     - label: LinkedIn
       url: https://www.linkedin.com/in/arabind-meher/
@@ -16,6 +17,8 @@ site:
       url: https://github.com/arabind-meher
     - label: Medium
       url: https://arabind-meher.medium.com/
+  email: arabindmeher.99@gmail.com
+  resume: /resume.pdf
   shareImage:
     src: ./share.png
     alt: "Arabind Meher: projects, writing and background"

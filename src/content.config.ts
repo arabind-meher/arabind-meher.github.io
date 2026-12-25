@@ -28,7 +28,8 @@ const site = defineCollection({
       links: z.array(z.strictObject({ label: text, url: link })),
       email: z.email().optional(),
       photo: picture(image).optional(),
-      resume: text.optional(),
+      // A file in public/. The button stays hidden until the file is there.
+      resume: text.startsWith('/').optional(),
       // Shown when a link to the site is shared: PNG or JPEG, 1200 by 630 pixels.
       shareImage: picture(image).optional(),
     }),

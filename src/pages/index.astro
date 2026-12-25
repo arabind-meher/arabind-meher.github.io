@@ -17,7 +17,8 @@ const posts = (await getPosts()).filter(({ data }) => data.featured).slice(0, 2)
 
 <Layout>
   <Hero site={site} showProjects={allProjects.length > 0} showAbout={Boolean(about)} />
-  {site.facts.length > 0 && <Facts facts={site.facts} />}
+  {/* Without a photo, the opening shows the facts itself. */}
+  {site.photo && site.facts.length > 0 && <Facts facts={site.facts} />}
   {about && <AboutCard summary={about.data.summary} />}
   {
     leadProject && (
