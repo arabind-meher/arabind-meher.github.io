@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  facts: CollectionEntry<'site'>['data']['facts'];
+}
+
+const { facts } = Astro.props;
+---
+
+<div class="facts">
+  {
+    facts.map((fact) => (
+      <div class="card">
+        <strong>{fact.title}</strong>
+        {fact.detail && <p>{fact.detail}</p>}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .card {
+    flex: 1 1 220px;
+    padding: 18px 22px;
+  }
+
+  strong {
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      flex-basis: 40%;
+      padding: 14px 16px;
+    }
+  }
+</style>

@@ -1,18 +1,19 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { getPosts, getProjects } from '../entries';
 
 interface Props {
   site: CollectionEntry<'site'>['data'];
 }
 
 const { site } = Astro.props;
-const about = await getCollection('about');
-const projects = await getCollection('projects', ({ data }) => !data.draft);
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+const about = await getEntry('about', 'about');
+const projects = await getProjects();
+const posts = await getPosts();
 
 // A section with nothing in it has no menu link.
 const links = [
-  { label: 'About', href: '/about/', show: about.length > 0 },
+  { label: 'About', href: '/about/', show: Boolean(about) },
   { label: 'Projects', href: '/projects/', show: projects.length > 0 },
   { label: 'Writing', href: '/writing/', show: posts.length > 0 },
   { label: 'Contact', href: '#contact', show: Boolean(site.email) || site.links.length > 0 },

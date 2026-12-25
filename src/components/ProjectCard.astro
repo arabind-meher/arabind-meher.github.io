@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+import Steps from './Steps.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** The wide card, with its picture beside the text. */
+  lead?: boolean;
+}
+
+const { project, lead = false } = Astro.props;
+const { title, tagline, summary, result, tags, repo, demo, image, drawing, steps } = project.data;
+---
+
+<article class:list={['card', { lead }]}>
+  <div class="text">
+    <h3><a href={`/projects/#${project.id}`}>{title}</a></h3>
+    {tagline && <p class="tagline">{tagline}</p>}
+    <p>{summary}</p>
+    {result && <p class="result">{result}</p>}
+    <ul class="tags" role="list">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    {
+      (repo || demo) && (
+        <div class="links">
+          {repo && <a href={repo} aria-label={`Code on GitHub: ${title}`}>Code on GitHub</a>}
+          {demo && <a href={demo} aria-label={`Demo: ${title}`}>Demo</a>}
+        </div>
+      )
+    }
+  </div>
+  {/* One visual at most: a real picture wins over a drawing, and a drawing over steps. */}
+  {
+    image ? (
+      <div class="visual picture">
+        <Image class="image" src={image.src} alt={image.alt} width={1120} />
+      </div>
+    ) : drawing ? (
+      <div class="visual picture">
+        <Drawing name={drawing} />
+      </div>
+    ) : (
+      steps && (
+        <div class="visual">
+          <Steps steps={steps} />
+        </div>
+      )
+    )
+  }
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 12px;
+    padding: 26px 28px 28px;
+  }
+
+  /* Above the text on small cards, after it on the lead card. */
+  .visual {
+    order: -1;
+  }
+
+  .visual:not(.picture) {
+    padding: 28px 28px 0;
+  }
+
+  .picture {
+    height: 190px;
+  }
+
+  .image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--slot);
+    object-fit: cover;
+  }
+
+  h3 {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  h3 a {
+    color: inherit;
+  }
+
+  h3 a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .tagline {
+    color: var(--text-strong);
+    font-size: 19px;
+  }
+
+  .result {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 4px 10px;
+    background: var(--raised);
+    border-radius: 6px;
+    color: var(--text-soft);
+    font-size: 14px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .lead {
+    flex-flow: row wrap;
+    gap: 36px 48px;
+    padding: 36px;
+  }
+
+  .lead .text {
+    flex: 1 1 380px;
+    gap: 14px;
+    padding: 0;
+  }
+
+  .lead .visual {
+    order: 0;
+    flex: 1 1 380px;
+    padding: 0;
+  }
+
+  .lead .picture {
+    height: auto;
+    min-height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lead h3 {
+    font-size: 30px;
+  }
+</style>

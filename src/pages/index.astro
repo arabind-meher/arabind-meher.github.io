@@ -1,5 +1,72 @@
 ---
+import { getEntry } from 'astro:content';
+import AboutCard from '../components/AboutCard.astro';
+import Facts from '../components/Facts.astro';
+import Hero from '../components/Hero.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPosts, getProjects, getSite } from '../entries';
 import Layout from '../layouts/Layout.astro';
+
+const site = await getSite();
+const about = await getEntry('about', 'about');
+const allProjects = await getProjects();
+const [leadProject, ...projects] = allProjects.filter(({ data }) => data.featured).slice(0, 3);
+const posts = (await getPosts()).filter(({ data }) => data.featured).slice(0, 2);
 ---
 
-<Layout />
+<Layout>
+  <Hero site={site} showProjects={allProjects.length > 0} showAbout={Boolean(about)} />
+  {site.facts.length > 0 && <Facts facts={site.facts} />}
+  {about && <AboutCard summary={about.data.summary} />}
+  {
+    leadProject && (
+      <section class="projects">
+        <h2>Projects</h2>
+        <div class="cards">
+          <ProjectCard project={leadProject} lead />
+        </div>
+        {projects.length > 0 && (
+          <div class="cards more">
+            {projects.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        )}
+      </section>
+    )
+  }
+  {
+    posts.length > 0 && (
+      <section class="writing">
+        <h2>Writing</h2>
+        <div class="cards">
+          {posts.map((post, index) => (
+            <PostCard post={post} lead={index === 0} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>
+
+<style>
+  .projects {
+    margin-top: 80px;
+  }
+
+  .writing {
+    margin-top: 96px;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .more {
+    margin-top: 20px;
+  }
+</style>

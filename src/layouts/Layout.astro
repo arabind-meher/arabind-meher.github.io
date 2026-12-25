@@ -1,14 +1,12 @@
 ---
-import { getEntry } from 'astro:content';
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Menu from '../components/Menu.astro';
+import { getSite } from '../entries';
 import '../styles/themes.css';
 import '../styles/global.css';
 
-const entry = await getEntry('site', 'site');
-if (!entry) throw new Error('src/data/site.yaml must have a top-level "site:" key');
-const site = entry.data;
+const site = await getSite();
 ---
 
 <!doctype html>

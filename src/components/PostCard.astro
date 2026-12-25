@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  /** The wide card. */
+  lead?: boolean;
+}
+
+const { post, lead = false } = Astro.props;
+const { title, summary, cover } = post.data;
+---
+
+<a class:list={['card', { lead }]} href={`/writing/#${post.id}`}>
+  {cover && <Image class="cover" src={cover.src} alt={cover.alt} width={760} />}
+  <div class="text">
+    <h3>{title}</h3>
+    <p>{summary}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex: 1 1 300px;
+    flex-wrap: wrap;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .card:hover h3 {
+    text-decoration: underline;
+  }
+
+  .cover {
+    flex: 1 1 240px;
+    width: 240px;
+    height: 200px;
+    background: var(--slot);
+    object-fit: cover;
+  }
+
+  .text {
+    flex: 2 1 260px;
+    padding: 26px 28px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .lead {
+    flex: 2 1 460px;
+  }
+
+  .lead h3 {
+    font-size: 22px;
+  }
+</style>
