@@ -1,0 +1,74 @@
+---
+import { getEntry, render } from 'astro:content';
+import AboutSection from '../components/AboutSection.astro';
+import EducationCard from '../components/EducationCard.astro';
+import JobCard from '../components/JobCard.astro';
+import SkillCard from '../components/SkillCard.astro';
+import { getProjects } from '../entries';
+import Layout from '../layouts/Layout.astro';
+
+const about = await getEntry('about', 'about');
+const { Content } = about?.body?.trim() ? await render(about) : {};
+const projects = await getProjects();
+
+// These lists keep the order they have in their files.
+const jobs = (await getEntry('experience', 'experience'))?.data ?? [];
+const education = (await getEntry('education', 'education'))?.data ?? [];
+const skills = (await getEntry('skills', 'skills'))?.data ?? [];
+---
+
+<Layout>
+  <h1>About me</h1>
+  {about && <p class="summary">{about.data.summary}</p>}
+  {
+    Content && (
+      <div class="prose">
+        <Content />
+      </div>
+    )
+  }
+  {
+    jobs.length > 0 && (
+      <AboutSection title="Experience">
+        {jobs.map((job) => (
+          <JobCard job={job} />
+        ))}
+      </AboutSection>
+    )
+  }
+  {
+    education.length > 0 && (
+      <AboutSection title="Education">
+        {education.map((item) => (
+          <EducationCard item={item} />
+        ))}
+      </AboutSection>
+    )
+  }
+  {
+    skills.length > 0 && (
+      <AboutSection title="Skills">
+        {skills.map((group) => (
+          <SkillCard skills={group} projects={projects} />
+        ))}
+      </AboutSection>
+    )
+  }
+</Layout>
+
+<style>
+  h1 {
+    padding-top: 72px;
+  }
+
+  .summary {
+    max-width: 38em;
+    margin-top: 24px;
+    color: var(--text-strong);
+    font-size: 19px;
+  }
+
+  .prose {
+    margin-top: 20px;
+  }
+</style>

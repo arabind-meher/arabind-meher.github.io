@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  item: CollectionEntry<'education'>['data'][number];
+}
+
+const { degree, school, end, note } = Astro.props.item;
+---
+
+<article class="card">
+  <h3>{degree}</h3>
+  <p class="school">{school}</p>
+  {end && <p class="year">{end}</p>}
+  {note && <p class="note">{note}</p>}
+</article>
+
+<style>
+  article {
+    padding: 26px 28px 28px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .school {
+    margin-top: 4px;
+    color: var(--text-strong);
+  }
+
+  .year {
+    font-size: 15px;
+  }
+
+  .note {
+    margin-top: 12px;
+  }
+</style>
