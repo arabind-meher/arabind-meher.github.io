@@ -1,0 +1,30 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul role="list">
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 4px 10px;
+    background: var(--raised);
+    border-radius: 6px;
+    color: var(--text-soft);
+    font-size: 14px;
+  }
+</style>

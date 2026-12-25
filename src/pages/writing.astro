@@ -1,0 +1,14 @@
+---
+import ItemPage from '../components/ItemPage.astro';
+import PostArticle from '../components/PostArticle.astro';
+import { getPosts } from '../entries';
+import Layout from '../layouts/Layout.astro';
+
+const posts = await getPosts();
+---
+
+<Layout>
+  <ItemPage title="Writing" items={posts.map(({ id, data }) => ({ id, title: data.title }))}>
+    {posts.map((post) => <PostArticle post={post} />)}
+  </ItemPage>
+</Layout>

@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Tags from './Tags.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, summary, url, date, tags, cover } = post.data;
+const { Content } = await render(post);
+
+// Dates in the data files have no time, so they are read as UTC.
+const dateText = date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<article class="card" id={post.id}>
+  <div class="text">
+    <div>
+      <h2>{title}</h2>
+      <time datetime={date.toISOString().slice(0, 10)}>{dateText}</time>
+    </div>
+    <p>{summary}</p>
+    {
+      post.body?.trim() && (
+        <div class="prose">
+          <Content />
+        </div>
+      )
+    }
+    {tags.length > 0 && <Tags tags={tags} />}
+    <a href={url} aria-label={`Read on Medium: ${title}`}>Read on Medium</a>
+  </div>
+  {cover && <Image class="cover" src={cover.src} alt={cover.alt} width={1120} />}
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 48px;
+    padding: 36px;
+    scroll-margin-top: 24px;
+  }
+
+  .text {
+    display: flex;
+    flex: 2 1 380px;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  time {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  a {
+    align-self: flex-start;
+    padding-top: 8px;
+  }
+
+  .cover {
+    flex: 1 1 240px;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    background: var(--slot);
+    border-radius: 12px;
+    object-fit: cover;
+  }
+</style>

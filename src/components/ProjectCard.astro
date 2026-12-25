@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Drawing from './Drawing.astro';
 import Steps from './Steps.astro';
+import Tags from './Tags.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -36,9 +37,7 @@ const { Content } = await render(project);
     {tagline && <p class="tagline">{tagline}</p>}
     <p>{summary}</p>
     {result && <p class="result">{result}</p>}
-    <ul class="tags" role="list">
-      {tags.map((tag) => <li>{tag}</li>)}
-    </ul>
+    <Tags tags={tags} />
     {
       (repo || demo) && (
         <div class="links">
@@ -70,7 +69,7 @@ const { Content } = await render(project);
     full && project.body?.trim() && (
       <details>
         <summary aria-label={`More details: ${title}`}>More details</summary>
-        <div class="body">
+        <div class="prose">
           <Content />
         </div>
       </details>
@@ -145,23 +144,6 @@ const { Content } = await render(project);
     font-weight: 600;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tags li {
-    padding: 4px 10px;
-    background: var(--raised);
-    border-radius: 6px;
-    color: var(--text-soft);
-    font-size: 14px;
-  }
-
   .links {
     display: flex;
     flex-wrap: wrap;
@@ -214,21 +196,7 @@ const { Content } = await render(project);
     cursor: pointer;
   }
 
-  .body {
-    max-width: 42em;
+  .prose {
     margin-top: 14px;
-    overflow-wrap: anywhere;
-  }
-
-  .body > :global(*) {
-    margin: 0;
-  }
-
-  .body > :global(* + *) {
-    margin-top: 14px;
-  }
-
-  .body > :global(:is(h2, h3)) {
-    font-size: 20px;
   }
 </style>

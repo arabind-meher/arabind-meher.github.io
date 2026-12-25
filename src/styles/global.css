@@ -57,3 +57,21 @@ a:hover {
   border: 1px solid var(--card-border);
   border-radius: 16px;
 }
+
+/* Text written in Markdown. */
+.prose {
+  max-width: 42em;
+  overflow-wrap: anywhere;
+}
+
+.prose > * {
+  margin: 0;
+}
+
+.prose > * + * {
+  margin-top: 14px;
+}
+
+.prose > :is(h2, h3) {
+  font-size: 20px;
+}
